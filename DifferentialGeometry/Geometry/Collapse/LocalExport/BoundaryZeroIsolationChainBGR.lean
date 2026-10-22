@@ -332,10 +332,9 @@ private theorem stage_value_V3_BAUGD_active {st : Fin 3} {Ξs cws : ℝ}
       positivity
     linarith [norm_nonneg (z - S.boundaryOriginalMap p)]
 
-/-- **One stage keeps a zero block, spec V3** (ZSP01's stage step): if the zero tag of `k` is a
-stage tag, `ρ(p) > 200R_k/T`, the input `z` is in the stage tube of `p` and `J_k z = 0`, then
-`J_k(Ψ_j z) = 0` (every window contributor has zero `k`-block and `L_y ≤ ker J_k`). -/
-
+/-- **The value step of one stage, spec V3** (A3b without any isolation input): for an input `z`
+within `3Σ_jρ(p)/5` of `F_∂ p` whose cutoff support localizes `π_j F_∂ p` into the stage cloud
+(with a preimage in `W°`), `‖Ψ_j z − z‖ ≤ ‖z − F_∂ p‖ + Ξ_j(5/3)Σ_jρ(p)`. -/
 theorem stage_value_V3_BGR {st : Fin 3} {Ξs cws : ℝ}
     (sl : BoundaryStageSlot_BIF DP.toBoundaryAugmentedData st Kj Ξs (Sg st) cws)
     (hΞ : 0 < Ξs) (hsg : 0 < Sg st) (hψ : ∀ z, Φ.cutoff st z ∈ Icc (0 : ℝ) 1)
